@@ -1,0 +1,21 @@
+{
+  "name": "sso-test-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SAML SSO test receiver",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@boxyhq/saml20": "^1.12.1",
+    "@xmldom/xmldom": "^0.8.11",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "saml-idp": "^1.2.1",
+    "xmlbuilder": "^15.1.1"
+  }
+}
