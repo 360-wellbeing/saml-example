@@ -15,7 +15,7 @@ npm install
 You need to create an SSL certificate to sign and verify SAML responses. You can create a self-signed certificate using the following OpenSSL command:
 
 ```bash
-openssl req -x509 -newkey rsa:2048 -keyout key.pem -out public.crt -days 365 -nodes
+openssl req -x509 -newkey rsa:2048 -keyout key.pem -out public.crt -days 3650 -nodes
 ```
 
 #### Command Parameters:
@@ -24,7 +24,7 @@ openssl req -x509 -newkey rsa:2048 -keyout key.pem -out public.crt -days 365 -no
 - `-newkey rsa:2048`: Generates a new private key with 2048-bit RSA encryption
 - `-keyout key.pem`: The filename where the private key will be saved
 - `-out public.crt`: The filename where the public certificate will be saved
-- `-days 365`: Certificate validity period (365 days)
+- `-days 3650`: Certificate validity period (3650 days)
 - `-nodes`: Saves the private key unencrypted (without password protection)
 
 #### Certificate Information
@@ -52,11 +52,11 @@ After running this command, two files will be created in your project directory:
 npm start
 ```
 
-The application will run at `http://localhost:3000` by default.
+The application will run at `http://localhost:3001` by default.
 
 ## Usage
 
-After the application is running, you can perform SAML test operations by navigating to `http://localhost:3000` in your browser.
+After the application is running, you can perform SAML test operations by navigating to `http://localhost:3001` in your browser.
 
 ## Security Note
 
