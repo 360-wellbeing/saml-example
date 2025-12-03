@@ -26,10 +26,10 @@ app.get('/', (req, res) => {
 
 app.post('/auth/sso', async (req, res) => {
     try {
-        const { uid, email, firstName, lastName, acsUrl, audience, relayState, privateKey, publicKey } = req.body;
+        const { uid, email, firstName, lastName, acsUrl, audience, issuer, relayState, privateKey, publicKey } = req.body;
 
         const xml = await createResponseXML({
-            idpIdentityId: "http://localhost:3001/sso/callback",
+            idpIdentityId: issuer || "http://localhost:3001",
             audience: audience || "https://api.360-wellbeing.com",
             acsUrl: acsUrl || "https://api.360-wellbeing.com/api/core/saml/assert",
             samlReqId: Math.ceil(Math.random() * 10),
