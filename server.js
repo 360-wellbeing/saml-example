@@ -26,7 +26,7 @@ app.get('/', (req, res) => {
 
 app.post('/auth/sso', async (req, res) => {
     try {
-        const { uid, email, firstName, lastName, acsUrl, audience, issuer, relayState, privateKey, publicKey } = req.body;
+        const { uid, email, firstName, lastName, password, acsUrl, audience, issuer, relayState, privateKey, publicKey } = req.body;
 
         const xml = await createResponseXML({
             idpIdentityId: issuer || "http://localhost:3001",
@@ -38,6 +38,7 @@ app.post('/auth/sso', async (req, res) => {
                 email,
                 firstName,
                 lastName,
+                password,
             },
         });
 
