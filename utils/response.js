@@ -24,41 +24,56 @@ const createResponseXML = async (params) => {
   const inResponseTo = samlReqId;
   // const responseId = crypto.randomBytes(10).toString('hex');
 
+  const attributes = [
+    {
+      "@Name": "urn:mace:dir:attribute-def:Email",
+      "@NameFormat": "urn:oasis:names:tc:SAML:2.0:attrname-format:basic",
+      "saml:AttributeValue": {
+        "@xmlns:xs": "http://www.w3.org/2001/XMLSchema",
+        "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+        "@xsi:type": "xs:string",
+        "#text": user.email,
+      },
+    },
+    {
+      "@Name": "urn:mace:dir:attribute-def:FirstName",
+      "@NameFormat": "urn:oasis:names:tc:SAML:2.0:attrname-format:basic",
+      "saml:AttributeValue": {
+        "@xmlns:xs": "http://www.w3.org/2001/XMLSchema",
+        "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+        "@xsi:type": "xs:string",
+        "#text": user.firstName,
+      },
+    },
+    {
+      "@Name": "urn:mace:dir:attribute-def:LastName",
+      "@NameFormat": "urn:oasis:names:tc:SAML:2.0:attrname-format:basic",
+      "saml:AttributeValue": {
+        "@xmlns:xs": "http://www.w3.org/2001/XMLSchema",
+        "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+        "@xsi:type": "xs:string",
+        "#text": user.lastName,
+      },
+    },
+  ];
+
+  if (user.password) {
+    attributes.push({
+      "@Name": "urn:mace:dir:attribute-def:Password",
+      "@NameFormat": "urn:oasis:names:tc:SAML:2.0:attrname-format:basic",
+      "saml:AttributeValue": {
+        "@xmlns:xs": "http://www.w3.org/2001/XMLSchema",
+        "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+        "@xsi:type": "xs:string",
+        "#text": user.password,
+      },
+    });
+  }
+
   const attributeStatement = {
     "@xmlns:xs": "http://www.w3.org/2001/XMLSchema",
     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-    "saml:Attribute": [
-      {
-        "@Name": "urn:mace:dir:attribute-def:Email",
-        "@NameFormat": "urn:oasis:names:tc:SAML:2.0:attrname-format:basic",
-        "saml:AttributeValue": {
-          "@xmlns:xs": "http://www.w3.org/2001/XMLSchema",
-          "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-          "@xsi:type": "xs:string",
-          "#text": user.email,
-        },
-      },
-      {
-        "@Name": "urn:mace:dir:attribute-def:FirstName",
-        "@NameFormat": "urn:oasis:names:tc:SAML:2.0:attrname-format:basic",
-        "saml:AttributeValue": {
-          "@xmlns:xs": "http://www.w3.org/2001/XMLSchema",
-          "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-          "@xsi:type": "xs:string",
-          "#text": user.firstName,
-        },
-      },
-      {
-        "@Name": "urn:mace:dir:attribute-def:LastName",
-        "@NameFormat": "urn:oasis:names:tc:SAML:2.0:attrname-format:basic",
-        "saml:AttributeValue": {
-          "@xmlns:xs": "http://www.w3.org/2001/XMLSchema",
-          "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-          "@xsi:type": "xs:string",
-          "#text": user.lastName,
-        },
-      },
-    ],
+    "saml:Attribute": attributes,
   };
 
   const nodes = {
